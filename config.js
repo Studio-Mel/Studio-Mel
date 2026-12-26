@@ -3,7 +3,7 @@
    ========================================================= */
 
 // Tarifs de lancement, en euros : utilisés par les formules, le simulateur, les outils et l'assistant.
-window.TARIFS = { refonte: 500, creation: 750, premium: 1200, boutique: 1900, lotProduits: 80, promo: 100, google: 80, domaine: 15, maint: 40, maintBoutique: 70, heure: 30, page: 60, galerie: 60, blog: 150, resa: 150 };
+window.TARIFS = { refonte: 400, creation: 650, premium: 1000, boutique: 1500, lotProduits: 60, promo: 100, google: 75, domaine: 15, maint: 30, maintBoutique: 55, heure: 25, page: 50, galerie: 50, blog: 150, resa: 150 };
 
 // Clé Google PageSpeed (test de vitesse). Elle est visible par tous : dans Google Cloud,
 // restreins-la aux sites « studiomel.eu/* » et à l'API PageSpeed Insights uniquement.

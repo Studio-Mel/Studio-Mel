@@ -1,6 +1,6 @@
 /* Studio Mel · checklist gratuite : prénom + e-mail, puis téléchargement du PDF.
    La demande arrive dans l'admin (collection « devis », type « guide ») et par e-mail, comme un devis. */
-import { envoyer } from "/firebase.js";
+import { envoyer } from "/firebase.js?v=58";
 document.querySelectorAll("[data-checklist]").forEach(form => {
   form.addEventListener("submit", async e => {
     e.preventDefault();

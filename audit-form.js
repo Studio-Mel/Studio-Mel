@@ -2,7 +2,7 @@
    Studio Mel · après l'audit automatique : « Je veux des conseils »
    La demande part dans l'admin (collection « devis ») avec le résumé du rapport.
    ========================================================= */
-import { envoyer } from "/firebase.js";
+import { envoyer } from "/firebase.js?v=58";
 const f = document.getElementById("lead-form");
 if (f) f.addEventListener("submit", e => {
   e.preventDefault();

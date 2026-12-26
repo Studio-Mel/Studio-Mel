@@ -46,13 +46,14 @@
     menu.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    document.documentElement.classList.toggle('menu-ouvert', open);   // cache le bouton Appeler, bloque le défilement derrière
   }
   if (burger) {
     burger.addEventListener('click', function(e){ e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
     document.addEventListener('click', function(e){ if (menu.classList.contains('open') && !menu.contains(e.target)) setMenu(false); });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
     menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
-    addEventListener('resize', function(){ if (innerWidth > 900) setMenu(false); });
+    addEventListener('resize', function(){ if (getComputedStyle(burger).display === 'none') setMenu(false); });   // Safari redimensionne en repliant sa barre : on ne ferme que si le menu téléphone a disparu
   }
   var tick = false;
   function onScroll(){ tick = false; if (nav) nav.classList.toggle('scrolled', scrollY > 24); }
@@ -444,7 +445,7 @@
     var ligne = decal() + innerHeight * .25, id = null;
     secs.forEach(function(s){ if (s && s.getBoundingClientRect().top <= ligne) id = s.id; });
     var fin = document.querySelector('.final');
-    if (id && fin && fin.getBoundingClientRect().top < innerHeight * .5) id = 'formules';
+    if (id && fin && fin.getBoundingClientRect().top < innerHeight * .5) id = liens[liens.length - 1].dataset.sn;   // en bas de page : le dernier bouton reste allumé
     poser(id);
   }
   var t = false;
@@ -492,6 +493,14 @@
   dds.forEach(function(d){
     var b = d.querySelector('button.nl');
     if (b) b.addEventListener('click', function(e){ e.stopPropagation(); var o = !d.classList.contains('open'); fermer(d); d.classList.toggle('open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    var ajuster = function(){   // décale le panneau s'il sortirait de l'écran
+      var pn = d.querySelector('.dd-in'); if (!pn) return;
+      d.style.setProperty('--dx', '0px');
+      var r = pn.getBoundingClientRect(), W = document.documentElement.clientWidth, dx = 0;
+      if (r.left < 12) dx = 12 - r.left; else if (r.right > W - 12) dx = W - 12 - r.right;
+      d.style.setProperty('--dx', Math.round(dx) + 'px');
+    };
+    d.addEventListener('mouseenter', ajuster); d.addEventListener('focusin', ajuster); if (b) b.addEventListener('click', ajuster);
     d.addEventListener('mouseleave', function(){ d.classList.remove('open'); if (b) b.setAttribute('aria-expanded', 'false'); });
   });
   document.addEventListener('click', function(e){ if (!e.target.closest('.nav-links .dd')) fermer(); });
@@ -861,4 +870,25 @@ document.querySelectorAll('[data-copier]').forEach(function(b){
   new MutationObserver(function(liste){ if (liste.some(function(m){ return m.target !== t; })) maj(); })
     .observe(box, { subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
   maj();
+})();
+
+/* v2.58 · formules de l'accueil : la carte choisie s'agrandit, ses prestations apparaissent une à une */
+(function(){
+  var box = document.querySelector('[data-fx]'); if (!box) return;
+  var cartes = [].slice.call(box.querySelectorAll('.fx-c'));
+  function ouvrir(c, o){
+    c.classList.toggle('is-open', o);
+    c.querySelector('.fx-h').setAttribute('aria-expanded', o ? 'true' : 'false');
+  }
+  cartes.forEach(function(c){
+    c.querySelector('.fx-h').addEventListener('click', function(){
+      var o = !c.classList.contains('is-open');
+      cartes.forEach(function(x){ if (x !== c) ouvrir(x, false); });
+      ouvrir(c, o);
+      if (o && innerWidth < 900) setTimeout(function(){   // sur téléphone : la carte ouverte reste bien en vue
+        var r = c.getBoundingClientRect(), haut = (document.querySelector('.nav') || { offsetHeight: 70 }).offsetHeight + 12;
+        if (r.top < haut || r.top > innerHeight * .45) scrollTo({ top: scrollY + r.top - haut, behavior: window.SM_CALM ? 'auto' : 'smooth' });
+      }, 380);
+    });
+  });
 })();

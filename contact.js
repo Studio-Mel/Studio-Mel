@@ -1,7 +1,7 @@
 /* =========================================================
    Studio Mel · page Contact : demande de devis et réservation d'un appel
    ========================================================= */
-import { load, chargerCreneaux, envoyer, robot } from "/firebase.js";
+import { load, chargerCreneaux, envoyer, robot } from "/firebase.js?v=58";
 
 const calm = window.SM_CALM;
 

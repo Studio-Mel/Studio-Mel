@@ -32,7 +32,7 @@ const STATUTS = {
   avoirs: { emis: "Émis", rembourse: "Remboursé", impute: "Déduit d'une facture" }
 };
 // tarifs : repris de l'éditeur du site (site/contenu), donc une seule saisie pour le site et l'ERP
-const TARIFS_DEF = { refonte: 500, creation: 750, premium: 1200, boutique: 1900, lotProduits: 80, promo: 100, google: 80, domaine: 15, maint: 40, maintBoutique: 70, heure: 30, page: 60, galerie: 60, blog: 150, resa: 150 };
+const TARIFS_DEF = { refonte: 400, creation: 650, premium: 1000, boutique: 1500, lotProduits: 60, promo: 100, google: 75, domaine: 15, maint: 30, maintBoutique: 55, heure: 25, page: 50, galerie: 50, blog: 150, resa: 150 };
 let T = { ...TARIFS_DEF };
 const condDevis = () => "Paiement : 50 % à la signature, 50 % à la mise en ligne (ou 30 % / 40 % / 30 % sur accord). 2 tours de retouches inclus, retouches supplémentaires " + T.heure + " €/h. Délai : 1 à 3 semaines après réception des contenus. Le site et le nom de domaine appartiennent au client après paiement complet. Devis valable 30 jours. TVA non applicable, art. 293 B du CGI.";
 // prestations proposées sur le site (mêmes prix que la page Formules)
